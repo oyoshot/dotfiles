@@ -27,6 +27,7 @@ return {
 			"json",
 			"json5",
 			"terraform",
+			"tlaplus",
 			"hcl",
 			"bash",
 			"c",

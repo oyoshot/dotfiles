@@ -73,7 +73,17 @@ return {
 			tlafmt = {
 				command = "tlafmt",
 				args = { "--stdin" },
-				stdin = true,
+				-- tlafmt 0.4.1 exits 0 with mangled output on a syntax error (no
+				-- upstream issue yet), so only format a spec that parses cleanly.
+				-- Drop this once tlafmt fails on unparsable input.
+				condition = function(_, ctx)
+					local ok, parser = pcall(vim.treesitter.get_parser, ctx.buf, "tlaplus")
+					if not ok or not parser then
+						return false
+					end
+					local tree = parser:parse()[1]
+					return tree ~= nil and not tree:root():has_error()
+				end,
 			},
 		},
 
