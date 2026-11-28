@@ -66,6 +66,15 @@ return {
 			sh = { "shfmt" },
 			bash = { "shfmt" },
 			zsh = { "shfmt" },
+			tla = { "tlafmt" },
+		},
+
+		formatters = {
+			tlafmt = {
+				command = "tlafmt",
+				args = { "--stdin" },
+				stdin = true,
+			},
 		},
 
 		format_on_save = function(bufnr)

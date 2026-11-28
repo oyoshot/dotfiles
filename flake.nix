@@ -245,6 +245,8 @@
           pkgs.tflint
           pkgs.tfsec
           pkgs.time
+          pkgs.tlafmt
+          pkgs.tlaplus
           pkgs.tmux
           pkgs.trash-cli
           pkgs.tree-sitter
