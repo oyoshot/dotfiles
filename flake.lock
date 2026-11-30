@@ -51,11 +51,11 @@
     "brew-api": {
       "flake": false,
       "locked": {
-        "lastModified": 1795957230,
-        "narHash": "sha256-+Ajk4+y8l9/g9L+2go7/6sRYhUJoFCvUCSK7GadcKr4=",
+        "lastModified": 1796008173,
+        "narHash": "sha256-GJPiJeMkm/TFE45SUFb45fEN2U2PGUy79msBc9NTn10=",
         "owner": "BatteredBunny",
         "repo": "brew-api",
-        "rev": "17d17eac07a597eb00c0bc74d6611106c795a7a4",
+        "rev": "b5bc5a843b5f197880251e89075d73470473f004",
         "type": "github"
       },
       "original": {
@@ -180,11 +180,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795897506,
-        "narHash": "sha256-8omOVUM/+vAkYC4l6/ahB3tEN8S4+nAvGnVrnP8Dw+Q=",
+        "lastModified": 1795959198,
+        "narHash": "sha256-HunDlGCH5bjca3BHwRWYAEysLtHazGhqteeKXWH04Pk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9de57ddbd4f8f6001f08020a2db0187e2e499888",
+        "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
         "type": "github"
       },
       "original": {
@@ -236,11 +236,11 @@
     "scoop-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1795955266,
-        "narHash": "sha256-l536buuyFSSTwUUSC4sjNQPUNmnN/q2EqsQ7BRKNg9g=",
+        "lastModified": 1795999600,
+        "narHash": "sha256-aBeDhEOmk7DXcYfTyk+siB8QrGeEmus139mYxRqneZU=",
         "owner": "ScoopInstaller",
         "repo": "Main",
-        "rev": "21a4f11636e4b0d5a4435e31e0dc861d03e951e1",
+        "rev": "53fc4f16034ead887382c3fb11138d2687cfdda2",
         "type": "github"
       },
       "original": {
@@ -296,11 +296,11 @@
     "zacrs-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795960266,
-        "narHash": "sha256-TDWU2epmRY1zpFsy0l5KF3dZvjaXRh07T8CX6ldjZZM=",
+        "lastModified": 1796010894,
+        "narHash": "sha256-hVeXHA0/CNFsXQiiAiMJTL3Qa6qO/GME3SPw4MdzGlM=",
         "ref": "refs/heads/main",
-        "rev": "b02eae70c13ba394a4a4255170d17bfbc1be15b9",
-        "revCount": 229,
+        "rev": "039315b24eab58d04939855c6e606a46a4405248",
+        "revCount": 232,
         "type": "git",
         "url": "https://github.com/oyoshot/zsh-autocomplete-rs-proto.git"
       },
