@@ -236,11 +236,11 @@
     "scoop-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1795999600,
-        "narHash": "sha256-aBeDhEOmk7DXcYfTyk+siB8QrGeEmus139mYxRqneZU=",
+        "lastModified": 1796041841,
+        "narHash": "sha256-F0vYhmfodHcQYUCAmJwU/SP193e0ghV+3XWFpCjZ2lM=",
         "owner": "ScoopInstaller",
         "repo": "Main",
-        "rev": "53fc4f16034ead887382c3fb11138d2687cfdda2",
+        "rev": "7481e12179bed35b2c00412eaf9fb08a1a022f1d",
         "type": "github"
       },
       "original": {
@@ -296,11 +296,11 @@
     "zacrs-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796010894,
-        "narHash": "sha256-hVeXHA0/CNFsXQiiAiMJTL3Qa6qO/GME3SPw4MdzGlM=",
+        "lastModified": 1796046046,
+        "narHash": "sha256-04wFtBSAUBAGjMFmr1hcJ7/ZgqAfn4lg1mlewS5//vw=",
         "ref": "refs/heads/main",
-        "rev": "039315b24eab58d04939855c6e606a46a4405248",
-        "revCount": 232,
+        "rev": "9287e24d802c2da7094a5215fb5284cb978516f2",
+        "revCount": 238,
         "type": "git",
         "url": "https://github.com/oyoshot/zsh-autocomplete-rs-proto.git"
       },
@@ -312,11 +312,11 @@
     "zsh-completions": {
       "flake": false,
       "locked": {
-        "lastModified": 1792130223,
-        "narHash": "sha256-H25tD8EAj7PRjGaUh8DDtMdSTRTAtzu4VS5Ka0ApCp0=",
+        "lastModified": 1796012025,
+        "narHash": "sha256-iFWvR/rY1u7cTvGHumPIdWc8omJ/U8zLniurRDIV/CI=",
         "owner": "zsh-users",
         "repo": "zsh-completions",
-        "rev": "989b23277ab33e8d5e82df6aed936e846db9d8b8",
+        "rev": "80894dac232285a66df20c75ad21310640ffcb7d",
         "type": "github"
       },
       "original": {
