@@ -296,11 +296,11 @@
     "zacrs-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796134299,
-        "narHash": "sha256-d5H26cBzaLQSvIeAnWhHji5YDvYM3Z4lFWJ9qXOeZlg=",
+        "lastModified": 1796139434,
+        "narHash": "sha256-30lox9Mla9OzwRvN384UEsCoDQ8Py4OQU/+vJGpIzno=",
         "ref": "spike/246-pty-proxy",
-        "rev": "b3ea74c326a19e7634c45f8525a149b0aa6b8443",
-        "revCount": 254,
+        "rev": "6cce94141a9af0dca2ace6ba60fb37c60b12e24f",
+        "revCount": 257,
         "type": "git",
         "url": "https://github.com/oyoshot/zsh-autocomplete-rs-proto.git"
       },
