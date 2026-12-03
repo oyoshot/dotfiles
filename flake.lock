@@ -51,11 +51,11 @@
     "brew-api": {
       "flake": false,
       "locked": {
-        "lastModified": 1796050570,
-        "narHash": "sha256-WmvawEjjyzWvqaXU+7LRL1q3/wRfw4LFLWILdheYQjs=",
+        "lastModified": 1796250649,
+        "narHash": "sha256-OTD1ZM34nnvomEBRx5EjD8Ogo7nh7MK39OrruUaNGqY=",
         "owner": "BatteredBunny",
         "repo": "brew-api",
-        "rev": "33ecb9d2c7e6648edbfc3f6b610b2fa2f5791fa1",
+        "rev": "f36299e0994477209e0768b04bb7927b249ff50b",
         "type": "github"
       },
       "original": {
@@ -111,11 +111,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796066311,
-        "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
+        "lastModified": 1796271879,
+        "narHash": "sha256-6Z1TGu7XPMSZEXnRZM9VyoWw6y3qiJp6RNUXbZVXj48=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
+        "rev": "2804134ce5809d705ea299e4f98ad4552b065788",
         "type": "github"
       },
       "original": {
@@ -128,11 +128,11 @@
     "man-pages-ja-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795512108,
-        "narHash": "sha256-AMsQINpY+z/qj0nSa4Exhz5IMRKt9UFzgoI1rT9qcl4=",
+        "lastModified": 1796302559,
+        "narHash": "sha256-auW5nxgEgNboUnVPNpChGTocYLoerwRDqHUUATqn7ho=",
         "owner": "linux-jm",
         "repo": "manual",
-        "rev": "8dee2fc3b59754172f970c52251aa48900cce0c1",
+        "rev": "6279d992b4163f78f2c927bbc7f6391885d2c463",
         "type": "github"
       },
       "original": {
@@ -180,11 +180,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796020869,
-        "narHash": "sha256-jUnXp3BS27F5TjsJ9xoY1wd+FWLFX8XU2AI+4c2gSBo=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "7687e73ff4391c39d61e37f5628756e47bfb0cdf",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
@@ -236,11 +236,11 @@
     "scoop-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1796086806,
-        "narHash": "sha256-ETrInwO9l3aB79A1ltuGTXEZE5lXXHqrNPb73cZakzc=",
+        "lastModified": 1796301585,
+        "narHash": "sha256-b11frHYqerUz3aK5QJZmYoDjuZN04yIcok4aZTURUS0=",
         "owner": "ScoopInstaller",
         "repo": "Main",
-        "rev": "bca515208d1df5dbf0a46169c9b84efd60cb90e9",
+        "rev": "6f3a6b6cadeac1e962066a0f0c3d0d672de9fc6a",
         "type": "github"
       },
       "original": {
@@ -296,11 +296,11 @@
     "zacrs-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796301984,
-        "narHash": "sha256-nEJT75X1kGcWRkt0TKsRlR3kYkxrxpERo27CT/Xx80I=",
+        "lastModified": 1796304903,
+        "narHash": "sha256-aAFEpn6OIzG21Epjy8njVlFntYqR/RZJEhtHf3DSQJw=",
         "ref": "spike/246-pty-proxy",
-        "rev": "0356c0f542df2d3b13e0ec3f9ad50f26f798ef3e",
-        "revCount": 266,
+        "rev": "aed66f85428dd52cf6ea555afe4054d8e2ffc1b6",
+        "revCount": 269,
         "type": "git",
         "url": "https://github.com/oyoshot/zsh-autocomplete-rs-proto.git"
       },
