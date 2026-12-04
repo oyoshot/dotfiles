@@ -156,6 +156,7 @@
           pkgs.automake
           pkgs.aws-vault
           pkgs.awscli2
+          pkgs.azure-cli
           pkgs.bash-language-server
           pkgs.bat
           pkgs.bind

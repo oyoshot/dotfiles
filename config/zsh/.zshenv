@@ -113,6 +113,9 @@ export SHELDON_CONFIG_DIR="$ZDOTDIR"
 export GHRED_CONFIG_HOME="$XDG_CONFIG_HOME/gh-red"
 export GHRED_DATA_HOME="$XDG_DATA_HOME/gh-red"
 
+# Azure CLI (config, tokens, logs and caches share one directory; defaults to ~/.azure)
+export AZURE_CONFIG_DIR="$XDG_CONFIG_HOME/azure"
+
 # Claude Code
 export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
 
