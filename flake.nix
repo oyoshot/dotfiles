@@ -207,6 +207,7 @@
           pkgs.jq
           pkgs.kubectl
           pkgs.kubernetes-helm
+          pkgs.litellm
           pkgs.lua-language-server
           pkgs.markdown-oxide
           pkgs.marp-cli
