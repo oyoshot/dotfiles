@@ -236,11 +236,11 @@
     "scoop-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1796346784,
-        "narHash": "sha256-Fewlu96UbEvchM0hI7C4z5vUbuh9hB40x0p5a5p3NrM=",
+        "lastModified": 1796358292,
+        "narHash": "sha256-gfmQBDP7qSF0B+k3Em6QB95TzxmS/PhfkaM/TA2W+jc=",
         "owner": "ScoopInstaller",
         "repo": "Main",
-        "rev": "446505911e1e519d5dbd02240343a3a30947310b",
+        "rev": "8744116fb003760e2e0b25d3ef34fca9815239cb",
         "type": "github"
       },
       "original": {

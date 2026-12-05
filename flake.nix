@@ -106,6 +106,7 @@
               config.allowUnfreePredicate =
                 pkg:
                 builtins.elem (nixpkgs.lib.getName pkg) [
+                  "antigravity-cli"
                   "claude-code"
                   "chatgpt"
                   "firefox-bin"
@@ -151,6 +152,7 @@
           (zacrsPackage pkgs)
           (pkgs.callPackage ./packages/herdr-agent-title.nix { src = inputs.herdr-agent-title-src; })
           pkgs.ansible
+          pkgs.antigravity-cli
           pkgs.astro-language-server
           pkgs.autoconf
           pkgs.automake

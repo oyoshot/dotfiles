@@ -1,0 +1,65 @@
+#compdef agy
+
+# Antigravity CLI does not provide a shell-completion generator. Read flags and
+# subcommands from its help so CLI upgrades do not require updating this file.
+#
+# Never append --help to an arbitrary subcommand: some take it as an argument
+# and act on it (`agy plugin install --help` installs from a directory named
+# `--help`). `agy help <command>` prints help without running the command, but
+# ignores deeper subcommands, so go one level deeper only when the parent help
+# says `<subcommand> --help` is supported.
+(( $+functions[_agy_parse_help] )) ||
+_agy_parse_help() {
+  local line section name desc
+  agy_cmds=() agy_flags=() agy_nested_help=0
+  for line in "${(@f)$(command agy "$@" 2>&1)}"; do
+    case $line in
+      ('Usage of '*|'Flags:'|'Available subcommands:'|'Commands:')
+        section=$line ;;
+      ('Run "'*'<subcommand> --help"'*)
+        agy_nested_help=1 ;;
+      ([^[:space:]]*)
+        section= ;;
+      (*)
+        case $section in
+          ('Usage of '*|'Flags:')
+            [[ $line =~ '^  (-[^ ]+) +(.*)$' ]] && agy_flags+=("$match[1]:$match[2]") ;;
+          ('Available subcommands:'|'Commands:')
+            # Rows may list arguments (`list [--json]`) before the description;
+            # wrapped description lines are indented further and are skipped.
+            [[ $line =~ '^  ([a-z][a-z0-9-]*)' ]] || continue
+            name=$match[1] desc=
+            [[ ${line#  $name} =~ ' {2,}(.*)$' ]] && desc=$match[1]
+            agy_cmds+=("$name:$desc") ;;
+        esac ;;
+    esac
+  done
+}
+
+local -a agy_cmds agy_flags cmd_path
+local agy_nested_help word
+
+_agy_parse_help --help
+for word in "${(@)words[2,CURRENT-1]}"; do
+  [[ $word != -* ]] && (( ${agy_cmds[(I)${(b)word}:*]} )) || continue
+  cmd_path+=($word)
+  if [[ $cmd_path[1] == help ]]; then
+    # `agy help <command>` takes one top-level command.
+    (( $#cmd_path > 1 )) && return 1
+    agy_flags=()
+  elif (( $#cmd_path == 1 )); then
+    _agy_parse_help help $word
+  elif (( agy_nested_help )); then
+    _agy_parse_help "${cmd_path[@]}" --help
+  else
+    agy_cmds=() agy_flags=()
+  fi
+done
+
+if [[ $PREFIX == -* ]]; then
+  _describe -t options option agy_flags
+elif (( $#agy_cmds )); then
+  _describe -t commands command agy_cmds
+else
+  _default
+fi
