@@ -55,19 +55,33 @@ in
       recursive = true;
     };
   };
-  home.file.".local/bin/win32yank.exe" = lib.mkIf config.dotfiles.wsl {
-    source =
-      let
-        manifest = builtins.fromJSON (builtins.readFile "${inputs.scoop-main}/bucket/win32yank.json");
-        release = manifest.architecture."64bit";
-        src = pkgs.fetchurl {
-          inherit (release) url;
-          sha256 = release.hash;
-        };
-      in
-      pkgs.runCommand "win32yank-${manifest.version}.exe" { nativeBuildInputs = [ pkgs.unzip ]; } ''
-        unzip -p ${src} win32yank.exe > "$out"
-        chmod +x "$out"
+  home.file = {
+    ".gemini/config/plugins/pstack" = {
+      # Antigravity bills plugin agents at the custom-agent rate
+      # (google-antigravity/antigravity-cli#1890); omit agents/ to match
+      # upstream's `open-pstack --only agy` staging until that issue is fixed.
+      # Keep a single directory symlink (no `recursive = true`): agy skips
+      # per-file symlinked SKILL.md entries when scanning plugin skills.
+      source = pkgs.runCommand "pstack-agy" { } ''
+        cp -r --preserve=mode ${inputs.pstack-claude}/plugins/pstack "$out"
+        chmod -R u+w "$out"
+        rm -rf "$out/agents"
       '';
+    };
+    ".local/bin/win32yank.exe" = lib.mkIf config.dotfiles.wsl {
+      source =
+        let
+          manifest = builtins.fromJSON (builtins.readFile "${inputs.scoop-main}/bucket/win32yank.json");
+          release = manifest.architecture."64bit";
+          src = pkgs.fetchurl {
+            inherit (release) url;
+            sha256 = release.hash;
+          };
+        in
+        pkgs.runCommand "win32yank-${manifest.version}.exe" { nativeBuildInputs = [ pkgs.unzip ]; } ''
+          unzip -p ${src} win32yank.exe > "$out"
+          chmod +x "$out"
+        '';
+    };
   };
 }
