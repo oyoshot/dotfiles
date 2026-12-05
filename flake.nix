@@ -28,8 +28,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zacrs-src = {
-      # Trying the proxy of issue #246; back to main by removing ?ref=…
-      url = "git+https://github.com/oyoshot/zsh-autocomplete-rs-proto.git?ref=spike/246-pty-proxy";
+      url = "git+https://github.com/oyoshot/zsh-autocomplete-rs-proto.git";
       flake = false;
     };
     herdr-auto-title-src = {

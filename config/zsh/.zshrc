@@ -1,9 +1,3 @@
-# zacrs: run this shell under the proxy that shows the popup (experimental,
-# issue #246). Must come first: the shell that starts the proxy waits here.
-# ZACRS_NO_PROXY=1 turns it off.
-[[ -r "$ZDOTDIR/plugins/zacrs/zsh-autocomplete-rs.proxy.zsh" ]] &&
-    source "$ZDOTDIR/plugins/zacrs/zsh-autocomplete-rs.proxy.zsh"
-
 # history
 export HISTFILE="$XDG_STATE_HOME/zsh_history"
 HISTSIZE=1000000
