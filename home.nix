@@ -21,8 +21,10 @@ let
       pkgs.obsidian.overrideAttrs (old: {
         postFixup = (old.postFixup or "") + ''
           # Same WSL driver and input-module requirements as Chrome/Chromium.
+          # Keep Obsidian on XWayland until WSLg supports fcitx5's Wayland IM protocol.
           # Remove the library path when the host driver no longer requires it.
           wrapProgram $out/bin/obsidian \
+            --unset WAYLAND_DISPLAY \
             --prefix LD_LIBRARY_PATH : /usr/lib/wsl/lib:${lib.makeLibraryPath [ pkgs.openssl ]} \
             --set GTK_IM_MODULE_FILE ${config.home.profileDirectory}/etc/gtk-3.0/immodules.cache \
             --prefix GTK_PATH : ${config.i18n.inputMethod.package}/lib/gtk-4.0
@@ -37,10 +39,12 @@ let
         paths = [ pkgs.alacritty ];
         nativeBuildInputs = [ pkgs.makeWrapper ];
         # WSL's AMD driver dlopens libssl.so; without it GLX fails with BadConfig.
+        # Keep Alacritty on XWayland until WSLg supports fcitx5's Wayland IM protocol.
         # Remove when the host driver no longer needs this library search path.
         postBuild = ''
-          wrapProgram $out/bin/alacritty --prefix LD_LIBRARY_PATH : \
-            /usr/lib/wsl/lib:${lib.makeLibraryPath [ pkgs.openssl ]}
+          wrapProgram $out/bin/alacritty \
+            --unset WAYLAND_DISPLAY \
+            --prefix LD_LIBRARY_PATH : /usr/lib/wsl/lib:${lib.makeLibraryPath [ pkgs.openssl ]}
         '';
       }
     else
@@ -50,9 +54,11 @@ let
       pkgs.chromium.overrideAttrs (old: {
         buildCommand = old.buildCommand + ''
           # WSL's AMD driver needs these runtime libraries, as with Alacritty.
+          # Keep Chromium on XWayland until WSLg supports fcitx5's Wayland IM protocol.
           # Remove the library path when the host driver no longer requires it.
           # Use Home Manager's existing GTK cache even outside a Nix login shell.
           wrapProgram $out/bin/chromium \
+            --unset WAYLAND_DISPLAY \
             --prefix LD_LIBRARY_PATH : /usr/lib/wsl/lib:${lib.makeLibraryPath [ pkgs.openssl ]} \
             --set GTK_IM_MODULE_FILE ${config.home.profileDirectory}/etc/gtk-3.0/immodules.cache \
             --prefix GTK_PATH : ${config.i18n.inputMethod.package}/lib/gtk-4.0
@@ -65,8 +71,10 @@ let
       pkgs.google-chrome.overrideAttrs (old: {
         postFixup = (old.postFixup or "") + ''
           # Same WSL driver and Home Manager input-module requirements as Chromium.
+          # Keep Chrome on XWayland until WSLg supports fcitx5's Wayland IM protocol.
           # Remove the library path when the host driver no longer requires it.
           wrapProgram $out/bin/google-chrome-stable \
+            --unset WAYLAND_DISPLAY \
             --prefix LD_LIBRARY_PATH : /usr/lib/wsl/lib:${lib.makeLibraryPath [ pkgs.openssl ]} \
             --set GTK_IM_MODULE_FILE ${config.home.profileDirectory}/etc/gtk-3.0/immodules.cache \
             --prefix GTK_PATH : ${config.i18n.inputMethod.package}/lib/gtk-4.0
@@ -155,6 +163,8 @@ in
         obsidian
         pkgs.yq
         pkgs.rsync
+        pkgs.wl-clipboard
+        pkgs.xclip
         pkgs.xwininfo
         config.programs.ghostty.package
         # Cargo's global linker settings also work outside nix develop.

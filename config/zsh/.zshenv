@@ -163,11 +163,9 @@ typeset -gx VISUAL=$EDITOR
 typeset -gx GIT_EDITOR=$EDITOR
 typeset -gx SUDO_EDITOR=$EDITOR
 
-# WSLg: compositor が fcitx5 の Wayland IM 登録を拒否するため、
-# fcitx5 を必要とする GUI アプリはデフォルトで XWayland で動かす。
-# Ghostty だけは ~/.local/bin/ghostty で Wayland + GTK IM に戻す。
+# WSLg: fcitx5 の XWayland 回避（WAYLAND_DISPLAY の解除）は home.nix 側の
+# 各 GUI アプリのラッパーで行い、シェル全体では WSLg の WAYLAND_DISPLAY を維持する。
 if [[ -e /dev/dxg ]]; then
-  export WAYLAND_DISPLAY=
   export GALLIUM_DRIVER=d3d12
   if [[ -z $DBUS_SESSION_BUS_ADDRESS && -S ${XDG_RUNTIME_DIR:-/run/user/$UID}/bus ]]; then
     export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR:-/run/user/$UID}/bus"
