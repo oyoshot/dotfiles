@@ -7,9 +7,14 @@
 }:
 let
   zacrs = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.zsh-autocomplete-rs;
+  herdrAutoTitle = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.herdr-auto-title;
 in
 {
   xdg.configFile = {
+    "herdr/plugins/herdr.auto-title" = {
+      source = "${herdrAutoTitle}/share/herdr-auto-title";
+      recursive = true;
+    };
     "zsh/plugins/zacrs" = {
       source = "${zacrs}/share/zsh-autocomplete-rs";
       recursive = true;

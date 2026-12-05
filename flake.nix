@@ -32,8 +32,8 @@
       url = "git+https://github.com/oyoshot/zsh-autocomplete-rs-proto.git?ref=spike/246-pty-proxy";
       flake = false;
     };
-    herdr-agent-title-src = {
-      url = "github:oyoshot/herdr-plugin-agent-title";
+    herdr-auto-title-src = {
+      url = "github:kryptamine/herdr-auto-title";
       flake = false;
     };
     man-pages-ja-src = {
@@ -150,7 +150,6 @@
         pkgs:
         [
           (zacrsPackage pkgs)
-          (pkgs.callPackage ./packages/herdr-agent-title.nix { src = inputs.herdr-agent-title-src; })
           pkgs.ansible
           pkgs.antigravity-cli
           pkgs.astro-language-server
@@ -375,8 +374,8 @@
         inherit (pkgs) podman;
         home-manager = home-manager.packages.${pkgs.stdenv.hostPlatform.system}.home-manager;
         zsh-autocomplete-rs = zacrsPackage pkgs;
-        herdr-plugin-agent-title = pkgs.callPackage ./packages/herdr-agent-title.nix {
-          src = inputs.herdr-agent-title-src;
+        herdr-auto-title = pkgs.callPackage ./packages/herdr-auto-title.nix {
+          src = inputs.herdr-auto-title-src;
         };
         default = pkgs.buildEnv {
           name = "dotfiles-cli";

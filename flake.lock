@@ -88,19 +88,19 @@
         "type": "github"
       }
     },
-    "herdr-agent-title-src": {
+    "herdr-auto-title-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1787788157,
-        "narHash": "sha256-dfW4F12DhfTiPTshAPbiiHUkwpQN3oaW14MFBbe1ZoY=",
-        "owner": "oyoshot",
-        "repo": "herdr-plugin-agent-title",
-        "rev": "f60fe0a2b8a7d5d9147dd4ff211de06c48f03a03",
+        "lastModified": 1796128067,
+        "narHash": "sha256-1VIYhMtBnO6iIOYufJU+UcyWJN4Rduy5J52g+hILg9g=",
+        "owner": "kryptamine",
+        "repo": "herdr-auto-title",
+        "rev": "7f7e636a271e50714324d47c1d991357ca82caa1",
         "type": "github"
       },
       "original": {
-        "owner": "oyoshot",
-        "repo": "herdr-plugin-agent-title",
+        "owner": "kryptamine",
+        "repo": "herdr-auto-title",
         "type": "github"
       }
     },
@@ -217,7 +217,7 @@
         "autosuggestions": "autosuggestions",
         "brew-api": "brew-api",
         "brew-nix": "brew-nix",
-        "herdr-agent-title-src": "herdr-agent-title-src",
+        "herdr-auto-title-src": "herdr-auto-title-src",
         "home-manager": "home-manager",
         "man-pages-ja-src": "man-pages-ja-src",
         "ni-zsh": "ni-zsh",

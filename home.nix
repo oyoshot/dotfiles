@@ -349,6 +349,7 @@ in
               lib.makeBinPath [
                 pkgs.coreutils
                 pkgs.gnugrep
+                pkgs.jq
               ]
             }:$PATH \
             ${pkgs.runtimeShell} ${./scripts/setup-herdr.sh}

@@ -31,9 +31,8 @@ agent_panel_sort = "priority"
 mouse_scroll_lines = 5
 
 [ui.sidebar.agents]
-# Show the native Claude Code / Codex session title. Until the agent generates
-# one, this falls back to the detected agent name.
+# Show the auto-titled tab name first, with workspace and agent kind below.
 rows = [
-  ["state_icon", "agent"],
-  ["workspace", "tab"],
+  ["state_icon", "tab"],
+  ["workspace", "agent"],
 ]
