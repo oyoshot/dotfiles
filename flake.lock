@@ -213,11 +213,11 @@
     "pstack-claude": {
       "flake": false,
       "locked": {
-        "lastModified": 1796610402,
-        "narHash": "sha256-hvT+5oUACuLRQAkmbHkaJprrtHCmaBJiyFUpjdZk2JY=",
+        "lastModified": 1796612438,
+        "narHash": "sha256-PsRagpBlt4Wte46Pl7n30sXsnT2aM061xlr6DzBRFyU=",
         "owner": "michael-denyer",
         "repo": "pstack-claude",
-        "rev": "a49c9c20b74fbed395129dc271ec812939173501",
+        "rev": "0a13661cd00ee2448336a5a95fe5678ee79731d0",
         "type": "github"
       },
       "original": {
@@ -313,11 +313,11 @@
     "zacrs-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796532513,
-        "narHash": "sha256-y1yGMzvJPMfuD67BkoA+lMzr564S70Prqgo1nDD4JE4=",
+        "lastModified": 1796612772,
+        "narHash": "sha256-AGtT8k+zSaW1bLQP1QnHNLEZJMgnLH/VxFOh0Rg+dnc=",
         "ref": "refs/heads/main",
-        "rev": "6e36d405943a6f67740d712ce305c73a484162f4",
-        "revCount": 256,
+        "rev": "f48e0f23727cb63c0ff61cf579786ad85b9a5c87",
+        "revCount": 257,
         "type": "git",
         "url": "https://github.com/oyoshot/zsh-autocomplete-rs-proto.git"
       },
