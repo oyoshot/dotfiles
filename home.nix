@@ -345,6 +345,9 @@ in
             XDG_STATE_HOME=${lib.escapeShellArg config.xdg.stateHome} \
             CODEX_HOME=${lib.escapeShellArg "${config.xdg.configHome}/codex"} \
             CLAUDE_CONFIG_DIR=${lib.escapeShellArg "${config.xdg.configHome}/claude"} \
+            HERDR_AUTO_TITLE_DIR=${
+              inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.herdr-auto-title
+            }/share/herdr-auto-title \
             PATH=${config.home.path}/bin:${
               lib.makeBinPath [
                 pkgs.coreutils

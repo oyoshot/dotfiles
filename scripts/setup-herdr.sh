@@ -36,25 +36,22 @@ for agent in codex claude antigravity-cli; do
 done
 
 plugin_id="herdr.auto-title"
-plugin_dir="$XDG_CONFIG_HOME/herdr/plugins/$plugin_id"
+# Link the Nix store path directly. Keep it out of $XDG_CONFIG_HOME/herdr/plugins/<id>:
+# herdr treats that path as a legacy config dir and copies it on the first link.
+plugin_dir="$HERDR_AUTO_TITLE_DIR"
+current_kind=""
+current_root=""
+if [ -f "$plugins_json" ]; then
+    current_kind="$(jq -r --arg id "$plugin_id" 'map(select(.plugin_id == $id)) | .[0].source.kind // empty' "$plugins_json")"
+    current_root="$(jq -r --arg id "$plugin_id" 'map(select(.plugin_id == $id)) | .[0].plugin_root // empty' "$plugins_json")"
+fi
 
-if [ -f "$plugin_dir/herdr-plugin.toml" ]; then
-    # herdr plugin link canonicalizes the manifest symlink into the Nix store.
-    expected_root="$(dirname "$(readlink -f "$plugin_dir/herdr-plugin.toml")")"
-    current_kind=""
-    current_root=""
-    if [ -f "$plugins_json" ]; then
-        current_kind="$(jq -r --arg id "$plugin_id" 'map(select(.plugin_id == $id)) | .[0].source.kind // empty' "$plugins_json")"
-        current_root="$(jq -r --arg id "$plugin_id" 'map(select(.plugin_id == $id)) | .[0].plugin_root // empty' "$plugins_json")"
+if [ "$current_kind" != "local" ] || [ "$current_root" != "$plugin_dir" ]; then
+    if [ "$current_kind" = "github" ]; then
+        herdr plugin uninstall "$plugin_id"
+    elif [ -n "$current_kind" ]; then
+        herdr plugin unlink "$plugin_id"
     fi
-
-    if [ "$current_kind" != "local" ] || [ "$current_root" != "$expected_root" ]; then
-        if [ "$current_kind" = "github" ]; then
-            herdr plugin uninstall "$plugin_id"
-        elif [ -n "$current_kind" ]; then
-            herdr plugin unlink "$plugin_id"
-        fi
-        herdr plugin link "$plugin_dir"
-        herdr plugin action invoke "${plugin_id}.restart" >/dev/null 2>&1 || true
-    fi
+    herdr plugin link "$plugin_dir"
+    herdr plugin action invoke "${plugin_id}.restart" >/dev/null 2>&1 || true
 fi
