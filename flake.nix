@@ -172,6 +172,7 @@
           pkgs.cargo-generate
           pkgs.cargo-machete
           pkgs.cargo-make
+          pkgs.cargo-mutants
           pkgs.cargo-nextest
           pkgs.cargo-sort
           pkgs.cargo-update
