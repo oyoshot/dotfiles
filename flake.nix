@@ -146,6 +146,7 @@
           ++ modules;
         };
       # Runtime/toolchain exceptions are documented in config/mise/config.toml.
+      cargoCompetePackage = pkgs: pkgs.callPackage ./packages/cargo-compete.nix { };
       zacrsPackage = pkgs: pkgs.callPackage (zacrs-src + "/package.nix") { };
       # On Darwin, keep the default compiler/linker with the host SDK.
       # home.nix exposes Darwin's Nix GCC only through versioned commands.
@@ -166,15 +167,21 @@
           pkgs.bind
           pkgs.cargo-audit
           pkgs.cargo-chef
+          (cargoCompetePackage pkgs)
           pkgs.cargo-crev
           pkgs.cargo-deny
+          pkgs.cargo-expand
           pkgs.cargo-features-manager
+          pkgs.cargo-flamegraph
           pkgs.cargo-generate
+          pkgs.cargo-lambda
+          pkgs.cargo-llvm-cov
           pkgs.cargo-machete
           pkgs.cargo-make
           pkgs.cargo-mutants
           pkgs.cargo-nextest
           pkgs.cargo-sort
+          pkgs.cargo-udeps
           pkgs.cargo-update
           pkgs.claude-code
           pkgs.cloudflared
@@ -377,6 +384,7 @@
         };
         inherit (pkgs) podman;
         home-manager = home-manager.packages.${pkgs.stdenv.hostPlatform.system}.home-manager;
+        cargo-compete = cargoCompetePackage pkgs;
         zsh-autocomplete-rs = zacrsPackage pkgs;
         herdr-auto-title = pkgs.callPackage ./packages/herdr-auto-title.nix {
           src = inputs.herdr-auto-title-src;

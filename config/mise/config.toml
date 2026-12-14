@@ -44,13 +44,8 @@ zig = "latest"
 # zls only supports the Zig release with the same minor version.
 zls = "latest"
 
-# Tools coupled to the selected Rust toolchain or native build environment.
-"cargo:cargo-compete" = "latest"
-"cargo:cargo-expand" = "latest"
-"cargo:flamegraph" = "latest"
-"cargo:cargo-lambda" = "latest"
-"cargo:cargo-llvm-cov" = "latest"
-"cargo:cargo-udeps" = "latest"
+# Not packaged in the pinned nixpkgs, and `cargo-kani setup` manages its own
+# pinned nightly rustup toolchain and solver binaries under ~/.kani.
 "cargo:kani-verifier" = { version = "latest", postinstall = "cargo-kani setup" }
 
 # No matching package in the pinned nixpkgs; keep the upstream installers.

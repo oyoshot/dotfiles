@@ -7,7 +7,7 @@ export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"
 export NIX_CONFIG='experimental-features = nix-command flakes'
 # Keep the command array nonempty for macOS's system Bash with nounset.
 executor=(env)
-targets=(.#zsh-autocomplete-rs .#herdr-plugin-agent-title)
+targets=(.#zsh-autocomplete-rs .#herdr-auto-title .#cargo-compete)
 if [[ $(uname -s) == Linux ]]; then
     executor=(sudo -Hu builder env
         PATH=/home/builder/.nix-profile/bin:/usr/local/bin:/usr/bin:/bin
