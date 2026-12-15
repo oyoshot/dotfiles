@@ -148,6 +148,32 @@
       # Runtime/toolchain exceptions are documented in config/mise/config.toml.
       cargoCompetePackage = pkgs: pkgs.callPackage ./packages/cargo-compete.nix { };
       zacrsPackage = pkgs: pkgs.callPackage (zacrs-src + "/package.nix") { };
+      # Fixed-output dependencies that nix-update can rehash, of packages built from a
+      # locked source: nix flake update moves the source but not these hashes.
+      inputSourcedDeps =
+        system:
+        let
+          deps = [
+            "cargoDeps"
+            "composerVendor"
+            "fetchedMavenDeps"
+            "goModules"
+            "mixFodDeps"
+            "npmDeps"
+            "offlineCache"
+            "pnpmDeps"
+            "yarnOfflineCache"
+            "zigDeps"
+          ];
+        in
+        nixpkgs.lib.concatLists (
+          nixpkgs.lib.mapAttrsToList (
+            name: p:
+            nixpkgs.lib.optionals (p ? src && p.src ? narHash) (
+              map (dep: "${name}.${dep}") (builtins.filter (dep: p ? ${dep}) deps)
+            )
+          ) self.packages.${system}
+        );
       # On Darwin, keep the default compiler/linker with the host SDK.
       # home.nix exposes Darwin's Nix GCC only through versioned commands.
       cliPackages =
@@ -361,6 +387,30 @@
         init = {
           type = "app";
           program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.init}/bin/dotfiles-init";
+        };
+        update-hashes = {
+          type = "app";
+          program = nixpkgs.lib.getExe (
+            pkgs.writeShellApplication {
+              name = "update-hashes";
+              runtimeInputs = [ pkgs.nix-update ];
+              # Exits 0 only when it rewrote a stale dependency hash.
+              text = ''
+                status=1
+                deps=(${nixpkgs.lib.escapeShellArgs (inputSourcedDeps pkgs.stdenv.hostPlatform.system)})
+                for dep in "''${deps[@]}"; do
+                  nix path-info ".#$dep" >/dev/null 2>&1 && continue
+                  before=$(nix eval --raw ".#$dep.outPath")
+                  nix-update --flake --version=skip "''${dep%%.*}"
+                  [[ $(nix eval --raw ".#$dep.outPath") == "$before" ]] || status=0
+                done
+                if ((status)); then
+                  echo "update-hashes: no stale dependency hash found" >&2
+                fi
+                exit "$status"
+              '';
+            }
+          );
         };
       });
 

@@ -4,7 +4,13 @@ local home_flake=${NH_HOME_FLAKE:a} dotfiles
 dotfiles=$(dotfiles-input) || return
 if [[ $dotfiles == path:* || $dotfiles == git+file:* ]]; then
   nix flake update --flake "$dotfiles" || return
-  nh home switch "$home_flake" -c home -b before-home-manager --override-input dotfiles "$dotfiles" || return
+  local -a switch=(nh home switch "$home_flake" -c home -b before-home-manager --override-input dotfiles "$dotfiles")
+  "${switch[@]}" || {
+    local rc=$? repo=${${${dotfiles#*:}#//}%%\?*}
+    # Retry once if update-hashes rewrote a stale dependency hash.
+    (cd "$repo" && nix run '.#update-hashes') || return $rc
+    "${switch[@]}" || return
+  }
 else
   nh home switch "$home_flake" --update-input dotfiles -c home -b before-home-manager || return
 fi
