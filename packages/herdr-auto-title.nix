@@ -10,7 +10,7 @@ buildGoModule {
   pname = "herdr-auto-title";
   version = "${manifest.version}-${builtins.substring 0 7 src.rev}";
   inherit src;
-  vendorHash = "sha256-UfIpYaA2eIRl29fhi7ESEoHEsyiXmEZ4MO78T0Q6OCs=";
+  vendorHash = "sha256-LIxGJWWZ8ebdbvMmOerpBe5xJ+6uiVtSL+3yqkfd2bw=";
   subPackages = [ "cmd/herdr-auto-title" ];
   env.CGO_ENABLED = 0;
 
