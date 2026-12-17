@@ -94,7 +94,18 @@ in
     programs = {
       home-manager.enable = true;
       man.generateCaches = pkgs.stdenv.hostPlatform.isLinux;
-      nh.enable = true;
+      nh = {
+        enable = true;
+        clean = {
+          enable = true;
+          extraArgs = [
+            "--keep"
+            "5"
+            "--keep-since"
+            "14d"
+          ];
+        };
+      };
       ghostty.package = lib.mkIf config.dotfiles.wsl (
         pkgs.ghostty.overrideAttrs (old: {
           # WSL's AMD driver dlopens libssl.so.3 (nix-community/NixOS-WSL#623).
