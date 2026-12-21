@@ -51,11 +51,11 @@
     "brew-api": {
       "flake": false,
       "locked": {
-        "lastModified": 1797746250,
-        "narHash": "sha256-1c3cwYQ6fERvdR7s0qgacdLtC8NZqtAjysslf9hmIkc=",
+        "lastModified": 1797811929,
+        "narHash": "sha256-++m7c8llFdUmWybaYBQ/8KQ8XrIqB+EWpBrBFDW+pHw=",
         "owner": "BatteredBunny",
         "repo": "brew-api",
-        "rev": "b741bea1c9085cea8cd77f530113b48ae1e0bf37",
+        "rev": "1aa66f41b7f2a8eebb55fe8ecf1c8c6079064d66",
         "type": "github"
       },
       "original": {
@@ -111,11 +111,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797701612,
-        "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
+        "lastModified": 1797815796,
+        "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
+        "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
         "type": "github"
       },
       "original": {
@@ -253,11 +253,11 @@
     "scoop-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1797758310,
-        "narHash": "sha256-GqufycBdRq/0CPITxHjLkkiaVKnTnvJGO8EDFEp3vMA=",
+        "lastModified": 1797827166,
+        "narHash": "sha256-Ytfnw/KfVew4SbzKivIlEqOD4WJsNj0gBDoBEqm46xw=",
         "owner": "ScoopInstaller",
         "repo": "Main",
-        "rev": "a8a23a07401c5675e2778616a8c3ab8af9aa26e6",
+        "rev": "9c2cc012daa7690fc191f4628e8ef34c1a3a0f73",
         "type": "github"
       },
       "original": {
