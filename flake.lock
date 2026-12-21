@@ -51,11 +51,11 @@
     "brew-api": {
       "flake": false,
       "locked": {
-        "lastModified": 1797811929,
-        "narHash": "sha256-++m7c8llFdUmWybaYBQ/8KQ8XrIqB+EWpBrBFDW+pHw=",
+        "lastModified": 1797835911,
+        "narHash": "sha256-yK2qMbeH0UH8WmTN77z53BFcampYSe/0ahFNBN9EAtU=",
         "owner": "BatteredBunny",
         "repo": "brew-api",
-        "rev": "1aa66f41b7f2a8eebb55fe8ecf1c8c6079064d66",
+        "rev": "a4be38f02f0a100139f732f097dddbca6b675daf",
         "type": "github"
       },
       "original": {
@@ -91,11 +91,11 @@
     "herdr-auto-title-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797254495,
-        "narHash": "sha256-eHlVhPwL1fb1R6A1XOrLwO4gaFpf83JiI8xTJppqn48=",
+        "lastModified": 1797849122,
+        "narHash": "sha256-AQX09T3zGCAKybC6FmnhySkskr3SK+n+Ca4gwib4lkw=",
         "owner": "kryptamine",
         "repo": "herdr-auto-title",
-        "rev": "7a60a115b172c804dfda35e2c01c291a50dc3e67",
+        "rev": "95e025d4a834027f1bd537029603b243a999ecee",
         "type": "github"
       },
       "original": {
@@ -128,11 +128,11 @@
     "man-pages-ja-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797641718,
-        "narHash": "sha256-dETabAad3eiOsdddkx8viXkjjdCVGaOLeGMqeS0YGS8=",
+        "lastModified": 1797834092,
+        "narHash": "sha256-tuaipUgCNqAgDiGwSnA2k9SWjTe67xRbDLZPNaKKFdk=",
         "owner": "linux-jm",
         "repo": "manual",
-        "rev": "c62d72f417da867c35157fc2d607b3fc1b455e59",
+        "rev": "3bbb77ec82d23b75241dc7c1ef8295db15048eeb",
         "type": "github"
       },
       "original": {
@@ -253,11 +253,11 @@
     "scoop-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1797827166,
-        "narHash": "sha256-Ytfnw/KfVew4SbzKivIlEqOD4WJsNj0gBDoBEqm46xw=",
+        "lastModified": 1797856098,
+        "narHash": "sha256-JfqgRr8ddBq4eW8h+TX8A9tD53U4Nho7mSKNz2eGZLc=",
         "owner": "ScoopInstaller",
         "repo": "Main",
-        "rev": "9c2cc012daa7690fc191f4628e8ef34c1a3a0f73",
+        "rev": "57025c87b30d3258baa9de3ba01af6f8acb001b2",
         "type": "github"
       },
       "original": {
@@ -313,11 +313,11 @@
     "zacrs-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797571208,
-        "narHash": "sha256-fQFye0McajrbYOJ+VrHbC2w95aljwyTAJx/UnKWBUvk=",
+        "lastModified": 1797853172,
+        "narHash": "sha256-ANqChkcGa6yTX9BuLDtd71CUeYmwiy2ZI4HAKQFO+eM=",
         "ref": "refs/heads/main",
-        "rev": "2d568121abc9796d6a1a8af6ce54f182bc9e8b14",
-        "revCount": 259,
+        "rev": "bb9e8feeaee277b2a6975c22a367e92137a71744",
+        "revCount": 261,
         "type": "git",
         "url": "https://github.com/oyoshot/zsh-autocomplete-rs-proto.git"
       },
