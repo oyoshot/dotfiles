@@ -16,5 +16,6 @@ return {
 		-- insert_at_start = true,
 		-- …etc.
 	},
-	version = "^1.0.0", -- optional: only update when a new 1.x version is released
+	-- v1.9.1 crashes on Neovim 0.13 because BufModifiedSet was removed.
+	-- Track master until a tagged release includes romgrk/barbar.nvim#668.
 }

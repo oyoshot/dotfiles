@@ -3,7 +3,8 @@ return {
 	"nvim-treesitter/nvim-treesitter",
 	branch = "main",
 	lazy = false,
-	build = ":TSUpdate",
+	-- :TSUpdate returns immediately; wait so headless updates (e.g. `up`) finish rebuilding parsers.
+	build = ":lua require('nvim-treesitter').update(nil, { summary = true }):wait(300000)",
 	cond = function()
 		return not vim.g.vscode
 	end,
