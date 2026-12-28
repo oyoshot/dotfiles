@@ -220,7 +220,11 @@
           pkgs.difftastic
           pkgs.eva
           pkgs.eza
-          pkgs.fcp
+          # Cargo 1.100 moved test binaries to build/<pkg>/<hash>/out
+          # (rust-lang/cargo#17354), so fcp's integration tests look for the fcp binary in
+          # the wrong directory. Only the tests are affected. Drop this override once
+          # nixpkgs' fcp builds with its tests enabled again.
+          (pkgs.fcp.overrideAttrs { doCheck = false; })
           pkgs.fd
           pkgs.findutils
           pkgs.fish
