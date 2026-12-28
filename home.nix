@@ -130,6 +130,21 @@ in
       };
       mise = {
         enable = true;
+        # nixpkgs builds mise with native-tls, which stops at TLS 1.2 on macOS, but
+        # Sigstore's TUF repository requires TLS 1.3. Attestation checks then fail
+        # (jdx/mise#16409). Use the TLS feature of upstream's release builds instead.
+        # Remove once nixpkgs has mise 2026.12.2 or later.
+        package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
+          pkgs.mise.overrideAttrs {
+            cargoBuildNoDefaultFeatures = true;
+            # The default features, with native-tls replaced.
+            cargoBuildFeatures = [
+              "rustls-native-roots"
+              "vfox/vendored-lua"
+              "self_update"
+            ];
+          }
+        );
         # The repository-managed .zshrc loads the standard shell hooks.
         enableZshIntegration = false;
         enableBashIntegration = false;

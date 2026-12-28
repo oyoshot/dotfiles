@@ -18,6 +18,8 @@ else
     importer=(sudo /nix/var/nix/profiles/default/bin/nix-store)
     # The Darwin WezTerm package is built from source, including its tests.
     targets+=(.#homeConfigurations.ci-darwin.pkgs.wezterm)
+    # home.nix changes mise's TLS feature on Darwin, so cache.nixos.org has no build of it.
+    targets+=(.#homeConfigurations.ci-darwin.config.programs.mise.package)
 fi
 if [[ -f "$cache_dir/closure.nar" ]]; then
     "${importer[@]}" --import < "$cache_dir/closure.nar"
