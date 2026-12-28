@@ -18,3 +18,15 @@ updates:
           - "*"
         update-types:
           - major
+  # Only nixpkgs: the up shell function updates every other flake input locally.
+  # CI builds the whole profile, so a package this revision breaks fails the PR, not up.
+  - package-ecosystem: nix
+    directory: /
+    schedule:
+      interval: daily
+    cooldown:
+      # The default is 3 days; CI already checks the revision, and nixpkgs also
+      # carries browser security updates.
+      default-days: 1
+    allow:
+      - dependency-name: nixpkgs

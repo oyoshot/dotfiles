@@ -3,10 +3,15 @@
 local home_flake=${NH_HOME_FLAKE:a} dotfiles
 dotfiles=$(dotfiles-input) || return
 if [[ $dotfiles == path:* || $dotfiles == git+file:* ]]; then
-  nix flake update --flake "$dotfiles" || return
+  # Leave nixpkgs to Dependabot: CI builds each new revision before it is merged, so
+  # a package broken upstream does not stop up here. Pull the repository to get it.
+  local repo=${${${dotfiles#*:}#//}%%\?*} inputs
+  inputs=$(nix eval --raw --file "$repo/flake.nix" inputs \
+    --apply 'inputs: toString (builtins.attrNames (removeAttrs inputs [ "nixpkgs" ]))') || return
+  nix flake update --flake "$dotfiles" ${=inputs} || return
   local -a switch=(nh home switch "$home_flake" -c home -b before-home-manager --override-input dotfiles "$dotfiles")
   "${switch[@]}" || {
-    local rc=$? repo=${${${dotfiles#*:}#//}%%\?*}
+    local rc=$?
     # Retry once if update-hashes rewrote a stale dependency hash.
     (cd "$repo" && nix run '.#update-hashes') || return $rc
     "${switch[@]}" || return
