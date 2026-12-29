@@ -1,0 +1,5 @@
+#compdef aws
+(( ${+commands[aws_completer]} )) || return 1
+autoload -U +X bashcompinit && bashcompinit
+complete -C aws_completer aws
+_bash_complete -C aws_completer

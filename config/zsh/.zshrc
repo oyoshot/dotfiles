@@ -75,7 +75,6 @@ zsh-defer -c '
 '
 
 zsh-defer source $ZDOTDIR/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
-zsh-defer source $ZDOTDIR/fpath/aws_zsh_completer.sh
 zsh-defer source $ZDOTDIR/defer.zsh
 zsh-defer '[[ -r "$XDG_CONFIG_HOME/op/plugins.sh" ]] && source "$XDG_CONFIG_HOME/op/plugins.sh"'
 
@@ -102,7 +101,7 @@ if _zsh_find_command starship; then
   typeset -A _starship_stat
   zmodload zsh/stat
   zstat -H _starship_stat -- "$_starship_bin"
-  typeset _starship_marker="# starship-bin: $_starship_bin:$_starship_stat[device]:$_starship_stat[inode]:$_starship_stat[size]:$_starship_stat[mtime]"
+  typeset _starship_marker="# starship-init-v2: $_starship_bin:$_starship_stat[device]:$_starship_stat[inode]:$_starship_stat[size]:$_starship_stat[mtime]:${_starship_config:A}"
   typeset _starship_cached_marker=
   typeset -i _starship_cache_matches=0
   typeset -i _starship_initialized=0
@@ -116,10 +115,13 @@ if _zsh_find_command starship; then
       [[ $_starship_bin -nt $_starship_init || $_starship_config -nt $_starship_init ]]; then
     zmodload zsh/files
 
-    typeset _starship_source
+    typeset _starship_source _starship_nl=$'\n'
     if _starship_source="$("$_starship_bin" init zsh)"; then
       # Starship computes PROMPT2 eagerly; defer it until a continuation prompt is used.
-      _starship_source="${_starship_source%$'\n'PROMPT2=*}"$'\n'"PROMPT2='\$(\"$_starship_bin\" prompt --continuation)'"
+      _starship_source="${_starship_source%${_starship_nl}PROMPT2=*}${_starship_nl}PROMPT2='\$(\"$_starship_bin\" prompt --continuation)'"
+      if [[ -r $_starship_config && $(<"$_starship_config") != (|*${_starship_nl})[[:space:]]#right_format[[:space:]]#=* ]]; then
+        _starship_source="${_starship_source/${_starship_nl}RPROMPT=[^${_starship_nl}]##/${_starship_nl}RPROMPT=}"
+      fi
       if mkdir -p "${_starship_init:h}" 2>/dev/null &&
           print -r -- "$_starship_marker"$'\n'"$_starship_source" >| "$_starship_init_tmp" 2>/dev/null &&
           mv -f "$_starship_init_tmp" "$_starship_init" 2>/dev/null; then
@@ -131,7 +133,7 @@ if _zsh_find_command starship; then
       eval "$_starship_source"
       _starship_initialized=1
     fi
-    unset _starship_source
+    unset _starship_source _starship_nl
   fi
 
   (( _starship_initialized || ! _starship_cache_matches )) || source "$_starship_init"

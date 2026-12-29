@@ -43,7 +43,6 @@ in
       recursive = true;
     };
     "zsh/plugins/ni.zsh".source = "${inputs.ni-zsh}/ni.zsh";
-    "zsh/fpath/aws_zsh_completer.sh".source = "${pkgs.awscli2.src}/bin/aws_zsh_completer.sh";
     "prh-rules/media/WEB+DB_PRESS.yml".source = "${inputs.prh-rules}/media/WEB+DB_PRESS.yml";
     "alacritty/alacritty-theme" = {
       source = inputs.alacritty-theme;
