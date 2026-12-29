@@ -1,17 +1,47 @@
 #!/bin/zsh
 
 # Deno
-_cpu_count() {
-    if command -v getconf >/dev/null; then
-        getconf _NPROCESSORS_ONLN
-    elif command -v nproc >/dev/null; then
-        nproc
-    elif [[ "$OSTYPE" == darwin* ]]; then
-        sysctl -n hw.ncpu
-    else echo 1; fi
-}
+if [[ -z ${DENO_JOBS-} ]]; then
+    _cpu_count() {
+        if command -v getconf >/dev/null; then
+            getconf _NPROCESSORS_ONLN
+        elif command -v nproc >/dev/null; then
+            nproc
+        elif [[ "$OSTYPE" == darwin* ]]; then
+            sysctl -n hw.ncpu
+        else echo 1; fi
+    }
 
-export DENO_JOBS=$(($(_cpu_count) + 1))
+    export DENO_JOBS=$(($(_cpu_count) + 1))
+    unfunction _cpu_count
+fi
+
+_zsh_source_cached() {
+    local name=$1 bin=$2
+    shift 2
+    local cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/${name}.zsh"
+    local resolved=${bin:A}
+    local marker="# bin: ${resolved}"
+    local cached_marker=
+
+    if [[ -r $cache ]]; then
+        IFS= read -r cached_marker < "$cache"
+        if [[ $cached_marker == $marker && ! $resolved -nt $cache ]]; then
+            source "$cache"
+            return 0
+        fi
+    fi
+
+    local tmp="${cache}.tmp.$$" out
+    if out="$("$@")"; then
+        if ! { mkdir -p "${cache:h}" 2>/dev/null &&
+            print -r -- "$marker"$'\n'"$out" >| "$tmp" 2>/dev/null &&
+            mv -f "$tmp" "$cache" 2>/dev/null; }; then
+            rm -f "$tmp" 2>/dev/null
+        fi
+        eval "$out"
+    fi
+}
 
 # Go
 export GO111MODULE="on"
@@ -149,7 +179,9 @@ function gg() {
     esac
 }
 
-if ((${+commands[git]})); then
+if (( ${+commands[git]} && ${+commands[git-wt]} )); then
+    _zsh_source_cached git-wt-init "$commands[git-wt]" "$commands[git-wt]" --init zsh
+elif (( ${+commands[git]} )); then
     eval "$(git wt --init zsh)"
 fi
 
@@ -234,13 +266,13 @@ alias -g G='| grep'
 
 # C で標準出力をクリップボードにコピーする
 # mollifier delta blog : http://mollifier.hatenablog.com/entry/20100317/p1
-if which pbcopy >/dev/null 2>&1; then
+if (( ${+commands[pbcopy]} )); then
     # Mac
     alias -g C='| pbcopy'
-elif which xsel >/dev/null 2>&1; then
+elif (( ${+commands[xsel]} )); then
     # Linux
     alias -g C='| xsel --input --clipboard'
-elif which putclip >/dev/null 2>&1; then
+elif (( ${+commands[putclip]} )); then
     # Cygwin
     alias -g C='| putclip'
 fi
@@ -251,21 +283,27 @@ tgz() {
 }
 
 # ls color
-if grep -qE "(Microsoft|WSL)" /proc/version &>/dev/null; then
+if [[ -r /proc/version && $(</proc/version) == *(Microsoft|WSL)* ]]; then
     LS_COLORS="${LS_COLORS}:ow=01;34"
     export LS_COLORS
 fi
 
-if ((${+commands[brew]})); then
-    FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"
+if (( ${+commands[brew]} )); then
+    _brew_site_functions="${HOMEBREW_PREFIX:-${commands[brew]:h:h}}/share/zsh/site-functions"
+    if [[ -d $_brew_site_functions ]] && (( ! ${fpath[(Ie)$_brew_site_functions]} )); then
+        fpath=("$_brew_site_functions" $fpath)
+    fi
+    unset _brew_site_functions
 fi
 
 # Zoxide
-((${+commands[zoxide]})) && eval "$(zoxide init zsh)"
+(( ${+commands[zoxide]} )) && _zsh_source_cached zoxide-init "$commands[zoxide]" zoxide init zsh
 
 # fzf
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-((${+commands[fzf]})) && source <(fzf --zsh)
+(( ${+commands[fzf]} )) && _zsh_source_cached fzf-init "$commands[fzf]" fzf --zsh
+
+unfunction _zsh_source_cached
 
 # anyframe
 autoload -Uz anyframe-init && anyframe-init
