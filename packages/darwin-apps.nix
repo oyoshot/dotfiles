@@ -25,7 +25,6 @@ in
     src = inputs.steam-installer;
   };
   "Visual Studio Code.app" = casks.visual-studio-code;
-  "WezTerm.app" = pkgs.wezterm;
   "zoom.us.app" = pkgs.zoom-us;
   # Cask metadata is pinned independently through the brew-api input.
   "Notion Calendar.app" = casks.notion-calendar;
