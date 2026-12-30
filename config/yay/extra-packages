@@ -4,6 +4,10 @@
 downgrade
 # Setuid fusermount3 helper for unprivileged mounts with Nix-managed rclone.
 fuse3
+# Runtime library for mise-managed official Node.js Linux binaries after Arch's
+# GCC 16 gcc-libs split (nodejs/node#60790). Remove once upstream Linux binaries
+# no longer dynamically link libatomic.so.1.
+libatomic
 # Maintain search indexes for host manuals, including the Japanese pages.
 man-db
 # Compiler/linker defaults are Nix-managed; project libraries use the native shell.
